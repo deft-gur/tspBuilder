@@ -15,6 +15,7 @@ import random
 from collections import defaultdict
 from itertools import combinations
 import itertools
+import time
 
 import gurobipy as gp
 from gurobipy import GRB
@@ -153,7 +154,7 @@ if __name__ == "__main__":
     filename = sys.argv[2] if len(sys.argv) > 2 else "my_model.mps"
 
     # Create n random points in 2D
-    random.seed(1)
+    random.seed(time.time())
     nodes = list(range(npoints))
     points = [(random.randint(0, 100), random.randint(0, 100)) for i in nodes]
 
